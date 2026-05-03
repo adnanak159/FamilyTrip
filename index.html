@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bhimtal & Naukuchiatal Trip · April 2025</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+  :root {
+    --ink: #1a1209;
+    --paper: #fdf8f0;
+    --warm: #f5ede0;
+    --accent: #c4622d;
+    --accent2: #2d6e8a;
+    --gold: #b8922a;
+    --muted: #7a6e62;
+    --border: rgba(26,18,9,0.12);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--ink);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+    padding: 4rem 2rem;
+  }
+  .hero-mountains {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 45%;
+    opacity: 0.15;
+  }
+  .hero-stars {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 15% 20%, rgba(255,255,255,0.8) 0%, transparent 100%),
+      radial-gradient(1px 1px at 35% 8%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 55% 15%, rgba(255,255,255,0.9) 0%, transparent 100%),
+      radial-gradient(1px 1px at 70% 5%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 85% 22%, rgba(255,255,255,0.7) 0%, transparent 100%),
+      radial-gradient(1px 1px at 25% 40%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 78% 38%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 90% 55%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 10% 60%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(2px 2px at 45% 30%, rgba(255,220,150,0.8) 0%, transparent 100%);
+  }
+  .hero-tag {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    position: relative;
+    z-index: 2;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.1;
+    position: relative;
+    z-index: 2;
+    animation: fadeUp 0.9s 0.1s ease both;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .hero-meta {
+    margin-top: 1.5rem;
+    font-size: 14px;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 0.05em;
+    position: relative;
+    z-index: 2;
+    animation: fadeUp 1s 0.2s ease both;
+  }
+  .hero-pills {
+    display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;
+    margin-top: 2rem;
+    position: relative; z-index: 2;
+    animation: fadeUp 1s 0.3s ease both;
+  }
+  .pill {
+    background: rgba(255,255,255,0.08);
+    border: 0.5px solid rgba(255,255,255,0.2);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.75);
+  }
+  .scroll-cue {
+    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    z-index: 2;
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    color: rgba(255,255,255,0.35); font-size: 11px; letter-spacing: 0.1em;
+    animation: fadeUp 1s 0.5s ease both;
+  }
+  .scroll-line {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent);
+    animation: scrollPulse 2s infinite;
+  }
+  @keyframes scrollPulse { 0%,100%{opacity:0.3} 50%{opacity:1} }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── LAYOUT ── */
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 1.5rem; }
+
+  /* ── SECTION HEADER ── */
+  .section-header {
+    display: flex; align-items: baseline; gap: 1rem;
+    margin-bottom: 2rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-eyebrow {
+    font-size: 10px; font-weight: 500; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--accent);
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem; font-weight: 700;
+    color: var(--ink);
+  }
+
+  /* ── SUMMARY STRIP ── */
+  .summary-strip {
+    background: var(--ink);
+    padding: 3.5rem 0;
+  }
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .summary-cell {
+    background: #1a1209;
+    padding: 2rem 1.5rem;
+    text-align: center;
+  }
+  .summary-cell .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 700;
+    color: #fff;
+    line-height: 1;
+  }
+  .summary-cell .num span { font-size: 1.1rem; color: var(--gold); }
+  .summary-cell .label {
+    font-size: 11px; letter-spacing: 0.08em;
+    color: rgba(255,255,255,0.4);
+    margin-top: 6px;
+    text-transform: uppercase;
+  }
+
+  /* ── CHARTS SECTION ── */
+  .charts-section { padding: 5rem 0; }
+  .chart-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  @media(max-width: 680px) { .chart-grid { grid-template-columns: 1fr; } }
+  .chart-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.75rem;
+  }
+  .chart-card.full { grid-column: 1 / -1; }
+  .chart-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem; font-weight: 700;
+    color: var(--ink); margin-bottom: 0.35rem;
+  }
+  .chart-card p {
+    font-size: 12px; color: var(--muted); margin-bottom: 1.25rem;
+  }
+  .chart-wrap { position: relative; width: 100%; }
+  .legend { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 1rem; }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+  .legend-dot { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+
+  /* ── PERSON BARS ── */
+  .person-bars { display: flex; flex-direction: column; gap: 12px; }
+  .p-row { display: flex; align-items: center; gap: 12px; }
+  .p-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 500; flex-shrink: 0;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .p-info { flex: 1; }
+  .p-name-row { display: flex; justify-content: space-between; margin-bottom: 4px; }
+  .p-name { font-size: 13px; font-weight: 500; color: var(--ink); }
+  .p-amt { font-size: 13px; color: var(--muted); }
+  .p-track { background: #f0ece6; border-radius: 4px; height: 6px; overflow: hidden; }
+  .p-fill { height: 100%; border-radius: 4px; transition: width 1s ease; }
+
+  /* ── CREW ── */
+  .crew-section { background: var(--warm); padding: 5rem 0; }
+  .crew-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1rem; }
+  .crew-card {
+    background: #fff; border-radius: 14px;
+    padding: 1.25rem 1rem; text-align: center;
+    border: 1px solid var(--border);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .crew-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.07); }
+  .crew-avatar {
+    width: 52px; height: 52px; border-radius: 50%;
+    margin: 0 auto 0.75rem;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 500;
+  }
+  .crew-name { font-size: 14px; font-weight: 500; color: var(--ink); }
+  .crew-role { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  /* ── TRANSACTIONS ── */
+  .tx-section { padding: 5rem 0; }
+  .day-group { margin-bottom: 2.5rem; }
+  .day-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem; font-weight: 700;
+    color: var(--ink);
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 1rem;
+  }
+  .day-label::after {
+    content: ''; flex: 1; height: 1px;
+    background: var(--border);
+  }
+  .day-total {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px; font-weight: 400;
+    color: var(--muted);
+  }
+  .tx-list { display: flex; flex-direction: column; gap: 2px; }
+  .tx-row {
+    display: flex; align-items: center;
+    padding: 12px 14px;
+    border-radius: 10px;
+    transition: background 0.15s;
+  }
+  .tx-row:hover { background: var(--warm); }
+  .tx-icon {
+    width: 36px; height: 36px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; flex-shrink: 0; margin-right: 12px;
+  }
+  .tx-desc { flex: 1; }
+  .tx-name { font-size: 14px; color: var(--ink); }
+  .tx-paid { font-size: 12px; color: var(--muted); margin-top: 1px; }
+  .tx-amt {
+    font-size: 15px; font-weight: 500;
+    color: var(--ink); text-align: right;
+  }
+  .payer-badge {
+    display: inline-block;
+    background: var(--warm);
+    border-radius: 100px;
+    padding: 2px 8px;
+    font-size: 11px; color: var(--accent);
+    font-weight: 500;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink); color: rgba(255,255,255,0.4);
+    text-align: center; padding: 2.5rem;
+    font-size: 12px; letter-spacing: 0.05em;
+  }
+  footer strong { color: rgba(255,255,255,0.75); }
+
+  /* ── FILTER TABS ── */
+  .filter-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .ftab {
+    font-size: 12px; padding: 5px 14px;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    background: transparent; color: var(--muted);
+    cursor: pointer; transition: all 0.15s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .ftab.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  @media(max-width: 560px) {
+    .hero h1 { font-size: 2.4rem; }
+    .summary-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-stars"></div>
+  <svg class="hero-mountains" viewBox="0 0 1200 400" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="0,400 180,120 360,280 520,80 700,240 860,60 1040,200 1200,100 1200,400" fill="rgba(255,255,255,0.6)"/>
+    <polygon points="0,400 100,200 260,320 440,140 620,300 800,120 980,260 1140,160 1200,220 1200,400" fill="rgba(255,255,255,0.3)"/>
+  </svg>
+  <div class="hero-tag">Family Trip · April 2025</div>
+  <h1>Bhimtal &<br><em>Naukuchiatal</em></h1>
+  <div class="hero-meta">13th – 16th April &nbsp;·&nbsp; 3 nights, 4 days &nbsp;·&nbsp; Uttarakhand</div>
+  <div class="hero-pills">
+    <span class="pill">9 travellers</span>
+    <span class="pill">₹1,03,800 total</span>
+    <span class="pill">21 expenses</span>
+    <span class="pill">Paragliding ✦</span>
+  </div>
+  <div class="scroll-cue">
+    <div class="scroll-line"></div>
+    scroll
+  </div>
+</section>
+
+<!-- SUMMARY -->
+<div class="summary-strip">
+  <div class="wrap">
+    <div class="summary-grid">
+      <div class="summary-cell">
+        <div class="num"><span>₹</span>1,03,800</div>
+        <div class="label">Total Spent</div>
+      </div>
+      <div class="summary-cell">
+        <div class="num">21</div>
+        <div class="label">Transactions</div>
+      </div>
+      <div class="summary-cell">
+        <div class="num">4</div>
+        <div class="label">Days</div>
+      </div>
+      <div class="summary-cell">
+        <div class="num">9</div>
+        <div class="label">Travellers</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CHARTS -->
+<section class="charts-section">
+  <div class="wrap">
+    <div class="section-header">
+      <span class="section-eyebrow">Analytics</span>
+      <h2 class="section-title">Where the money went</h2>
+    </div>
+
+    <div class="chart-grid">
+
+      <!-- Donut -->
+      <div class="chart-card">
+        <h3>By category</h3>
+        <p>How expenses break down across trip activities</p>
+        <div class="legend">
+          <div class="legend-item"><span class="legend-dot" style="background:#c4622d"></span>Accommodation 27%</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#2d6e8a"></span>Adventure 22%</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#b8922a"></span>Food 20%</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#5e8a4a"></span>Fuel 17%</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#8a4a7e"></span>Other 4%</div>
+        </div>
+        <div class="chart-wrap" style="height:220px">
+          <canvas id="catChart" role="img" aria-label="Donut chart of expenses by category">Accommodation 27800, Adventure 22900, Food 20900, Fuel 17700, Other 3900</canvas>
+        </div>
+      </div>
+
+      <!-- Day bar -->
+      <div class="chart-card">
+        <h3>Day by day</h3>
+        <p>Total spending on each day of the trip</p>
+        <div class="chart-wrap" style="height:260px">
+          <canvas id="dayChart" role="img" aria-label="Bar chart of daily spending">13 Apr 34100, 14 Apr 25800, 15 Apr 8300, 16 Apr 35800</canvas>
+        </div>
+      </div>
+
+      <!-- Person bars full width -->
+      <div class="chart-card full">
+        <h3>By person</h3>
+        <p>Each person's total contribution to trip expenses</p>
+        <div class="person-bars" id="personBars"></div>
+      </div>
+
+      <!-- Stacked -->
+      <div class="chart-card full">
+        <h3>Spending breakdown per person</h3>
+        <p>Categories paid for by each person</p>
+        <div class="legend">
+          <div class="legend-item"><span class="legend-dot" style="background:#c4622d"></span>Accommodation</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#2d6e8a"></span>Food</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#b8922a"></span>Fuel</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#5e8a4a"></span>Adventure</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#8a4a7e"></span>Tips</div>
+        </div>
+        <div class="chart-wrap" style="height:260px">
+          <canvas id="stackChart" role="img" aria-label="Stacked bar chart of spending per person by category">Adnan 42300, Atif Bhai 31900, Shifa 10100, Zohri 9900, Abbu gg 8000, Mazia Appi 1600</canvas>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CREW -->
+<section class="crew-section">
+  <div class="wrap">
+    <div class="section-header">
+      <span class="section-eyebrow">The Family</span>
+      <h2 class="section-title">Trip crew</h2>
+    </div>
+    <div class="crew-grid" id="crewGrid"></div>
+  </div>
+</section>
+
+<!-- TRANSACTIONS -->
+<section class="tx-section">
+  <div class="wrap">
+    <div class="section-header">
+      <span class="section-eyebrow">Expenses</span>
+      <h2 class="section-title">All transactions</h2>
+    </div>
+
+    <div class="filter-tabs" id="filterTabs"></div>
+    <div id="txContainer"></div>
+  </div>
+</section>
+
+<footer>
+  <p>Bhimtal & Naukuchiatal · April 2025 &nbsp;·&nbsp; <strong>A family trip to remember</strong></p>
+  <p style="margin-top:6px">Made with love for the whole family 🏔</p>
+</footer>
+
+<script>
+// ── DATA ──
+const transactions = [
+  { item: 'Diesel Fortuner',       amt: 4200,  date: '13 Apr', payer: 'Shifa',      cat: 'Fuel',          icon: '⛽' },
+  { item: 'Diesel Fortuner',       amt: 3400,  date: '13 Apr', payer: 'Adnan',      cat: 'Fuel',          icon: '⛽' },
+  { item: 'Honisha Cottage',        amt: 11000, date: '13 Apr', payer: 'Adnan',      cat: 'Accommodation', icon: '🏡' },
+  { item: 'Honisha Cottage',        amt: 9500,  date: '13 Apr', payer: 'Atif Bhai',  cat: 'Accommodation', icon: '🏡' },
+  { item: 'Taigun Petrol',          amt: 4300,  date: '13 Apr', payer: 'Zohri',      cat: 'Fuel',          icon: '⛽' },
+  { item: 'Lunch City Point',       amt: 1700,  date: '13 Apr', payer: 'Shifa',      cat: 'Food',          icon: '🍽' },
+  { item: 'Taigun Petrol',          amt: 3700,  date: '14 Apr', payer: 'Abbu gg',    cat: 'Fuel',          icon: '⛽' },
+  { item: 'Food Items',             amt: 1200,  date: '14 Apr', payer: 'Zohri',      cat: 'Food',          icon: '🛒' },
+  { item: 'Zoobi Kitchen',          amt: 4200,  date: '14 Apr', payer: 'Shifa',      cat: 'Food',          icon: '🍽' },
+  { item: 'Ethnic Trail',           amt: 15700, date: '14 Apr', payer: 'Adnan',      cat: 'Food',          icon: '🍽' },
+  { item: 'Honisha Cottage Bill',   amt: 2300,  date: '15 Apr', payer: 'Atif Bhai',  cat: 'Accommodation', icon: '🏡' },
+  { item: 'Machaan',                amt: 3400,  date: '15 Apr', payer: 'Atif Bhai',  cat: 'Food',          icon: '🍽' },
+  { item: 'Waterfall Entry',        amt: 600,   date: '15 Apr', payer: 'Zohri',      cat: 'Adventure',     icon: '🏞' },
+  { item: 'Zip Line',               amt: 2000,  date: '15 Apr', payer: 'Atif Bhai',  cat: 'Adventure',     icon: '🤸' },
+  { item: 'Ethnic Trail Food',      amt: 4300,  date: '16 Apr', payer: 'Atif Bhai',  cat: 'Food',          icon: '🍽' },
+  { item: 'Tip to Santosh + Rawat', amt: 1000,  date: '16 Apr', payer: 'Zohri',      cat: 'Tips',          icon: '🙏' },
+  { item: 'Paragliding (Adnan, Zohri, Zaim)', amt: 8800, date: '16 Apr', payer: 'Adnan', cat: 'Adventure', icon: '🪂' },
+  { item: 'Paragliding (Mazia Appi, Shizra, Alfi, Shifa)', amt: 10400, date: '16 Apr', payer: 'Atif Bhai', cat: 'Adventure', icon: '🪂' },
+  { item: 'Paragliding (Mazia Appi, Shizra, Alfi, Shifa)', amt: 1600,  date: '16 Apr', payer: 'Mazia Appi', cat: 'Adventure', icon: '🪂' },
+  { item: 'Shama Kitchen',          amt: 4300,  date: '16 Apr', payer: 'Abbu gg',    cat: 'Food',          icon: '🍽' },
+  { item: 'Fortuner Diesel',        amt: 3400,  date: '16 Apr', payer: 'Adnan',      cat: 'Fuel',          icon: '⛽' },
+  { item: 'Taigun Petrol',          amt: 2800,  date: '16 Apr', payer: 'Zohri',      cat: 'Fuel',          icon: '⛽' },
+];
+
+const persons = [
+  { name: 'Adnan',      amt: 42300, color: '#c4622d', bg: '#fdf0ea', initials: 'AD' },
+  { name: 'Atif Bhai',  amt: 31900, color: '#2d6e8a', bg: '#e8f3f8', initials: 'AT' },
+  { name: 'Shifa',      amt: 10100, color: '#b8922a', bg: '#fdf5e6', initials: 'SH' },
+  { name: 'Zohri',      amt: 9900,  color: '#5e8a4a', bg: '#eef4eb', initials: 'ZO' },
+  { name: 'Abbu gg',    amt: 8000,  color: '#8a4a7e', bg: '#f4ebf3', initials: 'AB' },
+  { name: 'Mazia Appi', amt: 1600,  color: '#6e6e2d', bg: '#f5f5e8', initials: 'MA' },
+];
+
+const crew = [
+  { name: 'Adnan',       role: 'You · Organiser',      initials: 'AD', color: '#c4622d', bg: '#fdf0ea' },
+  { name: 'Shifa',       role: 'Your wife',            initials: 'SH', color: '#b8922a', bg: '#fdf5e6' },
+  { name: 'Zohri',       role: 'Your brother',         initials: 'ZO', color: '#5e8a4a', bg: '#eef4eb' },
+  { name: 'Mazia Appi',  role: 'Sister-in-law',        initials: 'MA', color: '#6e6e2d', bg: '#f5f5e8' },
+  { name: 'Atif Bhai',   role: 'Mazia Appi\'s husband',initials: 'AT', color: '#2d6e8a', bg: '#e8f3f8' },
+  { name: 'Abbu gg',     role: 'Father-in-law',        initials: 'AB', color: '#8a4a7e', bg: '#f4ebf3' },
+  { name: 'Shamza',      role: 'Your sister',          initials: 'SM', color: '#8a6a2d', bg: '#f5f0e8' },
+  { name: 'Shizra',      role: 'Your sister',          initials: 'SZ', color: '#2d8a7a', bg: '#e8f5f3' },
+  { name: 'Zaim',        role: 'Brother-in-law',       initials: 'ZA', color: '#6a2d8a', bg: '#f3e8f5' },
+  { name: 'Ramisha',     role: '3-yr-old star ✦',      initials: '✦',  color: '#c4622d', bg: '#fdf0ea' },
+];
+
+// ── PERSON BARS ──
+const maxAmt = 42300;
+const barsEl = document.getElementById('personBars');
+persons.forEach(p => {
+  const pct = Math.round(p.amt / maxAmt * 100);
+  barsEl.innerHTML += `
+    <div class="p-row">
+      <div class="p-avatar" style="background:${p.bg};color:${p.color}">${p.initials}</div>
+      <div class="p-info">
+        <div class="p-name-row">
+          <span class="p-name">${p.name}</span>
+          <span class="p-amt">₹${p.amt.toLocaleString('en-IN')}</span>
+        </div>
+        <div class="p-track">
+          <div class="p-fill" style="width:${pct}%;background:${p.color}"></div>
+        </div>
+      </div>
+    </div>`;
+});
+
+// ── CREW GRID ──
+const crewEl = document.getElementById('crewGrid');
+crew.forEach(c => {
+  crewEl.innerHTML += `
+    <div class="crew-card">
+      <div class="crew-avatar" style="background:${c.bg};color:${c.color}">${c.initials}</div>
+      <div class="crew-name">${c.name}</div>
+      <div class="crew-role">${c.role}</div>
+    </div>`;
+});
+
+// ── FILTER TABS ──
+const allDates = ['All', '13 Apr', '14 Apr', '15 Apr', '16 Apr'];
+let activeFilter = 'All';
+const tabsEl = document.getElementById('filterTabs');
+allDates.forEach(d => {
+  const btn = document.createElement('button');
+  btn.className = 'ftab' + (d === 'All' ? ' active' : '');
+  btn.textContent = d === 'All' ? 'All days' : d;
+  btn.onclick = () => {
+    activeFilter = d;
+    document.querySelectorAll('.ftab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderTx();
+  };
+  tabsEl.appendChild(btn);
+});
+
+// ── TRANSACTIONS ──
+function renderTx() {
+  const filtered = activeFilter === 'All' ? transactions : transactions.filter(t => t.date === activeFilter);
+  const grouped = {};
+  filtered.forEach(t => {
+    if (!grouped[t.date]) grouped[t.date] = [];
+    grouped[t.date].push(t);
+  });
+  const container = document.getElementById('txContainer');
+  container.innerHTML = '';
+  const dateOrder = ['13 Apr','14 Apr','15 Apr','16 Apr'];
+  const dateLabels = {'13 Apr':'13th April · Day 1','14 Apr':'14th April · Day 2','15 Apr':'15th April · Day 3','16 Apr':'16th April · Day 4'};
+  dateOrder.forEach(date => {
+    if (!grouped[date]) return;
+    const dayTotal = grouped[date].reduce((s,t) => s+t.amt, 0);
+    let html = `<div class="day-group">
+      <div class="day-label">${dateLabels[date]}<span class="day-total">₹${dayTotal.toLocaleString('en-IN')}</span></div>
+      <div class="tx-list">`;
+    grouped[date].forEach(t => {
+      const p = persons.find(x => x.name === t.payer) || {color:'#888',bg:'#eee'};
+      html += `<div class="tx-row">
+        <div class="tx-icon" style="background:${p.bg}">${t.icon}</div>
+        <div class="tx-desc">
+          <div class="tx-name">${t.item}</div>
+          <div class="tx-paid">Paid by <span class="payer-badge">${t.payer}</span> &nbsp;·&nbsp; ${t.cat}</div>
+        </div>
+        <div class="tx-amt">₹${t.amt.toLocaleString('en-IN')}</div>
+      </div>`;
+    });
+    html += `</div></div>`;
+    container.innerHTML += html;
+  });
+}
+renderTx();
+
+// ── CHARTS ──
+const catColors = ['#c4622d','#2d6e8a','#b8922a','#5e8a4a','#8a4a7e'];
+
+new Chart(document.getElementById('catChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Accommodation','Adventure','Food','Fuel','Tips & misc'],
+    datasets: [{ data: [27800,22900,20900,17700,3900], backgroundColor: catColors, borderWidth: 3, borderColor: '#fff', hoverOffset: 8 }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false, cutout: '65%',
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { label: ctx => ` ₹${ctx.parsed.toLocaleString('en-IN')}` } }
+    }
+  }
+});
+
+new Chart(document.getElementById('dayChart'), {
+  type: 'bar',
+  data: {
+    labels: ['13th Apr','14th Apr','15th Apr','16th Apr'],
+    datasets: [{
+      label: 'Spent',
+      data: [34100,25800,8300,35800],
+      backgroundColor: ['#e8c4b0','#b8922a','#8abbd0','#c4622d'],
+      borderRadius: 8, borderSkipped: false,
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ₹${ctx.parsed.y.toLocaleString('en-IN')}` } } },
+    scales: {
+      x: { ticks: { autoSkip: false, font: { size: 11 } }, grid: { display: false } },
+      y: { ticks: { callback: v => '₹'+(v/1000)+'k', font: { size: 11 } }, grid: { color: 'rgba(0,0,0,0.05)' } }
+    }
+  }
+});
+
+new Chart(document.getElementById('stackChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Adnan','Atif Bhai','Shifa','Zohri','Abbu gg','Mazia Appi'],
+    datasets: [
+      { label: 'Accommodation', data: [11000,11800,0,0,0,0], backgroundColor: '#c4622d', borderRadius: 0 },
+      { label: 'Food',          data: [15700,7700,5900,1200,4300,0], backgroundColor: '#2d6e8a', borderRadius: 0 },
+      { label: 'Fuel',          data: [3400+3400,0,4200,4300+2800,3700,0], backgroundColor: '#b8922a', borderRadius: 0 },
+      { label: 'Adventure',     data: [8800,10400,0,600,0,1600], backgroundColor: '#5e8a4a', borderRadius: 0 },
+      { label: 'Tips',          data: [0,0,0,1000,0,0], backgroundColor: '#8a4a7e', borderRadius: 0 },
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.dataset.label}: ₹${ctx.parsed.y.toLocaleString('en-IN')}` } } },
+    scales: {
+      x: { stacked: true, grid: { display: false }, ticks: { font: { size: 11 } } },
+      y: { stacked: true, ticks: { callback: v => '₹'+(v/1000)+'k', font: { size: 11 } }, grid: { color: 'rgba(0,0,0,0.05)' } }
+    }
+  }
+});
+</script>
+</body>
+</html>
